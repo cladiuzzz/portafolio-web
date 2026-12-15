@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" fill="none">
+  <rect width="800" height="440" fill="#060E20"/>
+  <g opacity="0.16" stroke="#424754" stroke-width="1">
+    <path d="M0 55H800M0 110H800M0 165H800M0 220H800M0 275H800M0 330H800M0 385H800"/>
+    <path d="M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440M560 0V440M640 0V440M720 0V440"/>
+  </g>
+  <rect x="48" y="42" width="704" height="356" rx="14" fill="#131B2E" stroke="#424754" stroke-width="1.5"/>
+  <rect x="48" y="42" width="704" height="46" rx="14" fill="#171F33"/>
+  <rect x="48" y="74" width="704" height="14" fill="#171F33"/>
+  <line x1="48" y1="88" x2="752" y2="88" stroke="#424754" stroke-width="1"/>
+  <circle cx="74" cy="65" r="5" fill="#4D8EFF"/>
+  <circle cx="92" cy="65" r="5" fill="#4EDEA3"/>
+  <text x="114" y="70" fill="#C2C6D6" font-family="monospace" font-size="13">RAG_ANALYZER_PRO — SEMANTIC PDF + PLOTLY ENGINE</text>
+  <rect x="598" y="54" width="134" height="22" rx="11" fill="#222A3D" stroke="#ADC6FF" stroke-opacity="0.4"/>
+  <text x="612" y="69" fill="#ADC6FF" font-family="monospace" font-size="11">LANGCHAIN · GEMINI</text>
+
+  <!-- Left panel: Plotly bar chart -->
+  <rect x="74" y="108" width="322" height="266" rx="10" fill="#0B1326" stroke="#424754"/>
+  <text x="94" y="134" fill="#ADC6FF" font-family="monospace" font-size="11">TOP CONCEPTOS SEMÁNTICOS (PDF)</text>
+  <line x1="94" y1="336" x2="374" y2="336" stroke="#424754"/>
+  <rect x="108" y="176" width="34" height="160" rx="5" fill="#4D8EFF"/>
+  <rect x="156" y="206" width="34" height="130" rx="5" fill="#4D8EFF" fill-opacity="0.82"/>
+  <rect x="204" y="232" width="34" height="104" rx="5" fill="#4EDEA3"/>
+  <rect x="252" y="256" width="34" height="80" rx="5" fill="#4EDEA3" fill-opacity="0.8"/>
+  <rect x="300" y="278" width="34" height="58" rx="5" fill="#ADC6FF" fill-opacity="0.75"/>
+  <text x="108" y="354" fill="#8C909F" font-family="monospace" font-size="10">SLA</text>
+  <text x="154" y="354" fill="#8C909F" font-family="monospace" font-size="10">COSTO</text>
+  <text x="200" y="354" fill="#8C909F" font-family="monospace" font-size="10">NORMA</text>
+  <text x="249" y="354" fill="#8C909F" font-family="monospace" font-size="10">PLAZO</text>
+  <text x="298" y="354" fill="#8C909F" font-family="monospace" font-size="10">RISK</text>
+
+  <!-- Right panel: Hybrid RAG Pipeline + Answer -->
+  <rect x="416" y="108" width="310" height="122" rx="10" fill="#171F33" stroke="#424754"/>
+  <text x="434" y="134" fill="#4EDEA3" font-family="monospace" font-size="11">PIPELINE RAG HÍBRIDO (LCEL)</text>
+  <rect x="434" y="150" width="84" height="32" rx="6" fill="#0B1326" stroke="#424754"/>
+  <text x="448" y="170" fill="#DAE2FD" font-family="monospace" font-size="11">PDF Chunk</text>
+  <path d="M522 166H540" stroke="#4D8EFF" stroke-width="2"/>
+  <rect x="542" y="150" width="78" height="32" rx="6" fill="#0B1326" stroke="#4D8EFF"/>
+  <text x="553" y="170" fill="#ADC6FF" font-family="monospace" font-size="11">MiniLM-L6</text>
+  <path d="M624 166H642" stroke="#4EDEA3" stroke-width="2"/>
+  <rect x="644" y="150" width="64" height="32" rx="6" fill="#003824" stroke="#4EDEA3"/>
+  <text x="655" y="170" fill="#4EDEA3" font-family="monospace" font-size="11">Gemini</text>
+  <text x="434" y="210" fill="#8C909F" font-family="monospace" font-size="11">chunk_size=1000 · overlap=200 · local vec</text>
+
+  <rect x="416" y="246" width="310" height="128" rx="10" fill="#0B1326" stroke="#4EDEA3" stroke-opacity="0.45"/>
+  <text x="434" y="272" fill="#4EDEA3" font-family="monospace" font-size="11">CONSULTA SEMÁNTICA VERIFICADA</text>
+  <rect x="434" y="286" width="268" height="10" rx="5" fill="#222A3D"/>
+  <rect x="434" y="306" width="236" height="10" rx="5" fill="#222A3D"/>
+  <rect x="434" y="326" width="194" height="10" rx="5" fill="#222A3D"/>
+  <text x="434" y="356" fill="#ADC6FF" font-family="monospace" font-size="11">Respuesta basada 100% en contexto PDF</text>
+</svg>
