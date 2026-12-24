@@ -90,7 +90,7 @@ const AREAS = [
   "Planta Procesos",
   "Compresión & Gas",
   "Subestación Eléctrica",
-  "Campamento OSBL",
+  "Instalaciones Auxiliares",
   "Servicios Generales",
   "Almacén & Logística",
 ];

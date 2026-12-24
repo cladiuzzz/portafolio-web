@@ -1064,7 +1064,7 @@ export function OpsPulseDashboard() {
             ¿Quieres implementar un tablero así conectado a tu ERP o Power BI?
           </h2>
           <p className="font-body text-body-md text-on-surface-variant text-pretty">
-            Integro flujos desde Valuekeep, SAP, SQL Server, SharePoint o Excel
+            Integro flujos desde ERP / CMMS, SAP, SQL Server, SharePoint o Excel
             directo hacia modelos semánticos en Power BI (DAX / TMDL) y
             aplicaciones web en Next.js.
           </p>

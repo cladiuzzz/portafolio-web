@@ -145,16 +145,16 @@ export const PROJECT_TABS: { id: ProjectCategory; label: string }[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "gipro-control-reporte",
+    id: "control-reporte-cmms",
     categories: ["fullstack", "data"],
     categoryLabel: "FULL-STACK WEB · DATA & BI",
     categoryAccent: "primary",
-    title: "GIPRO — Control de Reportes y Planificación de Mantenimiento",
+    title: "Plataforma de Control de Reportes y Planificación de Mantenimiento",
     description:
-      "Plataforma integral para una Operación Industrial de Gas Natural / Facility Management (Pampa Melchorita). Captura de incidencias en campo por código QR sin login, seguimiento con V°B° y sincronización directa a Power BI.",
+      "Plataforma integral para una operación industrial de gran escala en el sector Energía & Facility Management. Captura de incidencias en campo por código QR sin login, seguimiento con V°B° y sincronización directa a Power BI.",
     image: "/images/project-erp-cloud.jpg",
     imageAlt:
-      "Vista previa del sistema GIPRO de control de reportes y planificación de mantenimiento",
+      "Vista previa de la plataforma de control de reportes y planificación de mantenimiento",
     technologies: [
       "Next.js 15",
       "TypeScript",
@@ -167,8 +167,7 @@ export const PROJECTS: ProjectItem[] = [
     metricText: "-95% tiempo de captura · +11,000 OTs",
     codeUrl: "https://github.com/cladiuzzz/control-reporte",
     caseStudy: {
-      sector:
-        "Operación Industrial de Gas Natural / Facility Management (Pampa Melchorita)",
+      sector: "Operación Industrial · Sector Energía & Facility Management",
       challenge:
         "Las solicitudes de mantenimiento llegaban dispersas por correos, WhatsApp y llamadas radiales, tomando de 10 a 25 minutos por reporte, generando bloqueos de concurrencia en archivos Excel de SharePoint y obligando a copiar filas manualmente para actualizar Power BI.",
       architecture: [
@@ -562,14 +561,14 @@ export const TECH_STACK_GROUPS: TechStackGroup[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    id: "sodexo-melchorita",
+    id: "facility-energy-ops",
     role: "Coordinador de Proyectos / Maintenance Planner",
-    company: "Sodexo Perú (Proyecto Pampa Melchorita)",
+    company: "Empresa Multinacional de Facility Management (Sector Energía)",
     period: "Set 2026 — Actualidad",
     periodAccent: "secondary",
     nodeAccent: "primary-container",
     description:
-      "Gestión del flujo operativo en Valuekeep, desarrollo de herramientas de control y logística (GIPRO, analítica local en DuckDB/Streamlit) y optimización de modelos semánticos en Power BI (DAX/TMDL).",
+      "Gestión de flujos operativos CMMS, desarrollo de plataformas internas de control de mantenimiento y logística (analítica local en DuckDB/Streamlit) y optimización de modelos semánticos en Power BI (DAX/TMDL).",
   },
   {
     id: "grupo-alfa",
