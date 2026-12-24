@@ -7,7 +7,7 @@ Portafolio web interactivo de **Claudio Roberto Espinoza Misaico** (*Ingeniero d
 ## Características Principales
 
 * **Diseño Aether Systems (Modo Oscuro):** Jerarquía tonal en pizarra nocturna (`#0B1326` / `#060E20`), acentos funcionales azul eléctrico (`#4D8EFF` / `#ADC6FF`) y esmeralda (`#4EDEA3`), con tipografía técnica (`Space Grotesk`, `Geist`, `Geist Mono`) y cifras tabulares (`tabular-nums`).
-* **Portafolio Interactivo con Casos de Estudio:** 6 proyectos reales con filtrado multicategoría (`Todos`, `Full-Stack Web`, `Data & BI`, `Automatización`) y modal de detalle (*Reto Técnico*, *Arquitectura e Implementación* y *Resultados Cuantificables*).
+* **Portafolio Interactivo con Casos de Estudio:** 7 proyectos reales con filtrado multicategoría (`Todos`, `Full-Stack Web`, `Data & BI`, `Automatización`) y modal de detalle (*Reto Técnico*, *Arquitectura e Implementación* y *Resultados Cuantificables*).
 * **OpsPulse BI (`/demos/opspulse`):** Aplicación analítica interactiva de Control Operativo, Mantenimiento y SLA ejecutada 100% en cliente:
   * Motor SQL en navegador con **`@duckdb/duckdb-wasm`** (con fallback resiliente in-memory) y telemetría de queries y latencia en `ms`.
   * Dataset sintético realista de **5,000 Órdenes de Trabajo (OTs)** + carga de archivos propios **`.csv` / `.xlsx`** (SheetJS) y plantilla CSV descargable.

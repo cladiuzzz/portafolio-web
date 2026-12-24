@@ -251,6 +251,63 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    id: "chatbot-ai-omnicanal",
+    categories: ["fullstack", "automation"],
+    categoryLabel: "FULL-STACK WEB · AUTOMATIZACIÓN",
+    categoryAccent: "primary",
+    title: "Agente Conversacional IA Omnicanal — Ventas & Stock",
+    description:
+      "Chatbot inteligente de atención al cliente y ventas multi-producto conectado a Meta Messenger. Combina OpenAI Function Calling, búsqueda semántica vectorial en Qdrant y transacciones ACID en MySQL 8 sin menús numéricos.",
+    image: "/images/project-chatbot.svg",
+    imageAlt:
+      "Arquitectura del Agente Conversacional IA Omnicanal con OpenAI Function Calling, Qdrant y MySQL 8",
+    technologies: [
+      "Node.js",
+      "Express",
+      "OpenAI Tool Calling",
+      "Qdrant",
+      "MySQL 8",
+      "Meta Messenger",
+      "Docker",
+    ],
+    metricIcon: "bolt",
+    metricText: "3 Tools IA · Transacciones ACID · Messenger",
+    codeUrl: "https://github.com/cladiuzzz/chat-bot",
+    caseStudy: {
+      sector: "Comercio Minorista / Ferretería & Atención Omnicanal con IA",
+      challenge:
+        "Los bots tradicionales basados en menús numéricos rígidos frustran a los clientes cuando consultan varios productos o políticas en lenguaje natural, y los asistentes LLM sin herramientas verificadas suelen alucinar precios o provocar sobreventa sin control transaccional de stock.",
+      architecture: [
+        "Servidor backend en Node.js + Express con arquitectura limpia por capas (routes, controllers, services, repositories, middlewares), Helmet, CORS, Rate Limiting y validación estricta con Zod.",
+        "Orquestador autónomo con OpenAI Function Calling (hasta 5 iteraciones de tool calls) sobre 3 herramientas: buscar_faq (embeddings 1536D en Qdrant Vector DB), consultar_stock_productos (matching multi-producto en MySQL 8) y registrar_pedido (transacción ACID con SELECT ... FOR UPDATE).",
+        "Integración oficial con Meta Messenger (Graph API v21.0): verificación GET /webhook, ACK inmediato 200 OK con procesamiento asíncrono, verificación criptográfica HMAC-SHA256 (X-Hub-Signature-256), deduplicación por mid e indicador typing_on.",
+        "Memoria conversacional persistida por sender_id en MySQL 8, regla estricta de fallback anti-alucinación, despliegue containerizado con Docker Compose (MySQL 8 + Qdrant) y suite automatizada de pruebas unitarias e integración (node:test + Supertest).",
+      ],
+      results: [
+        {
+          metric: "0% sobreventa (ACID)",
+          detail:
+            "Bloqueo pesimista SELECT FOR UPDATE al validar stock, descontar inventario y emitir códigos PED-YYYY-XXXX.",
+        },
+        {
+          metric: "RAG sin alucinaciones",
+          detail:
+            "Búsqueda semántica en Qdrant con umbral de similitud y fallback controlado si no existe información verificada.",
+        },
+        {
+          metric: "Pedidos multi-producto",
+          detail:
+            "Consulta simultánea de múltiples ítems, cálculo de subtotales y confirmación natural sin menús numéricos.",
+        },
+        {
+          metric: "Seguridad Meta HMAC",
+          detail:
+            "Verificación X-Hub-Signature-256, deduplicación de webhooks y cobertura de tests unitarios y HTTP.",
+        },
+      ],
+    },
+  },
+  {
     id: "alfa-inteligencia-core",
     categories: ["fullstack", "automation"],
     categoryLabel: "FULL-STACK WEB · AUTOMATIZACIÓN",
