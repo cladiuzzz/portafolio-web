@@ -1,23 +1,30 @@
-import { TECH_STACK_GROUPS } from "@/data/portfolio";
+"use client";
+
+import { useLanguage } from "@/context/LanguageContext";
+import { getPortfolioContent } from "@/data/translations";
 import { Icon } from "@/components/Icons";
 
 export function TechStack() {
+  const { locale } = useLanguage();
+  const { techStack, ui } = getPortfolioContent(locale);
+
   return (
-    <section id="stack" className="border-b border-outline-variant bg-surface">
+    <section
+      id="stack"
+      className="border-b border-outline-variant bg-surface-container-lowest"
+    >
       <div className="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-xl py-16 lg:py-section flex flex-col gap-gutter-xl">
         <div className="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-            Stack Tecnológico
+            {ui.stack.heading}
           </h2>
           <p className="font-body text-body-md text-on-surface-variant text-pretty">
-            Tecnologías aplicadas en producción para construir sistemas
-            full-stack mantenibles, pipelines ETL confiables y modelos
-            analíticos de alto impacto.
+            {ui.stack.subheading}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
-          {TECH_STACK_GROUPS.map((group) => (
+          {techStack.map((group) => (
             <article
               key={group.id}
               className="flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant h-full"

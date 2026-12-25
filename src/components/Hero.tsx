@@ -1,7 +1,13 @@
-import { HERO_METRICS, PROFILE } from "@/data/portfolio";
+"use client";
+
+import { useLanguage } from "@/context/LanguageContext";
+import { getPortfolioContent } from "@/data/translations";
 import { Icon } from "@/components/Icons";
 
 export function Hero() {
+  const { locale } = useLanguage();
+  const { profile, heroMetrics, ui } = getPortfolioContent(locale);
+
   return (
     <section
       id="inicio"
@@ -21,26 +27,26 @@ export function Hero() {
                   aria-hidden="true"
                 />
                 <span className="font-label text-label-md">
-                  {PROFILE.availabilityLabel}
+                  {profile.availabilityLabel}
                 </span>
               </span>
 
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label text-label-md text-primary">
-                {PROFILE.shortName} · Lima, Perú
+                {ui.hero.locationPill}
               </span>
             </div>
 
             <div className="flex flex-col gap-gutter-sm">
               <p className="font-label text-label-md text-primary uppercase tracking-wider">
-                {PROFILE.roleTitle}
+                {profile.roleTitle}
               </p>
               <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-                {PROFILE.heroHeadline}
+                {profile.heroHeadline}
               </h1>
             </div>
 
             <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-              {PROFILE.heroSummary}
+              {profile.heroSummary}
             </p>
 
             <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
@@ -49,7 +55,7 @@ export function Hero() {
                 className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary-container text-on-primary-container font-body font-semibold hover:bg-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span className="font-body text-label-lg font-semibold">
-                  Ver Proyectos
+                  {ui.hero.ctaProjects}
                 </span>
                 <Icon name="arrow_downward" className="w-4 h-4" />
               </a>
@@ -58,7 +64,9 @@ export function Hero() {
                 href="#contacto"
                 className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container text-on-surface border border-outline-variant font-body font-medium hover:bg-surface-container-high hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span className="font-body text-label-lg">Contactar</span>
+                <span className="font-body text-label-lg">
+                  {ui.hero.ctaContact}
+                </span>
               </a>
             </div>
           </div>
@@ -68,13 +76,13 @@ export function Hero() {
             <div className="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between border-b border-outline-variant pb-gutter-md">
                 <span className="font-label text-label-md text-on-surface-variant">
-                  RESUMEN DE IMPACTO
+                  {ui.hero.impactHeader}
                 </span>
                 <Icon name="terminal" className="w-5 h-5 text-primary" />
               </div>
 
               <div className="grid grid-cols-1 gap-gutter-md">
-                {HERO_METRICS.map((metric) => (
+                {heroMetrics.map((metric) => (
                   <div
                     key={metric.id}
                     className="p-gutter-md rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-gutter-md"

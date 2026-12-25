@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" fill="none">
+  <rect width="800" height="440" fill="#060E20"/>
+  <g opacity="0.16" stroke="#424754" stroke-width="1">
+    <path d="M0 55H800M0 110H800M0 165H800M0 220H800M0 275H800M0 330H800M0 385H800"/>
+    <path d="M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440M560 0V440M640 0V440M720 0V440"/>
+  </g>
+  <rect x="44" y="38" width="712" height="364" rx="14" fill="#131B2E" stroke="#424754" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="46" rx="14" fill="#171F33"/>
+  <rect x="44" y="70" width="712" height="14" fill="#171F33"/>
+  <line x1="44" y1="84" x2="756" y2="84" stroke="#424754"/>
+  <circle cx="70" cy="61" r="5" fill="#4D8EFF"/>
+  <circle cx="88" cy="61" r="5" fill="#FFB786"/>
+  <text x="110" y="66" fill="#C2C6D6" font-family="monospace" font-size="13">MELARQ_STUDIO — DUAL MODE: PITCH DECK + COTIZADOR REAL-TIME</text>
+
+  <!-- Mode Switcher Pill -->
+  <rect x="556" y="49" width="180" height="24" rx="12" fill="#0B1326" stroke="#424754"/>
+  <rect x="559" y="52" width="84" height="18" rx="9" fill="#4D8EFF"/>
+  <text x="571" y="65" fill="#001C46" font-family="monospace" font-weight="700" font-size="10">COTIZADOR</text>
+  <text x="655" y="65" fill="#C2C6D6" font-family="monospace" font-size="10">DECK 16:9</text>
+
+  <!-- Left: Interactive Estimator Controls -->
+  <rect x="68" y="106" width="374" height="274" rx="10" fill="#0B1326" stroke="#424754"/>
+  <text x="88" y="130" fill="#ADC6FF" font-family="monospace" font-size="11">COTIZADOR INTERACTIVO EN TIEMPO REAL</text>
+  <line x1="68" y1="142" x2="442" y2="142" stroke="#424754"/>
+
+  <text x="88" y="168" fill="#8C909F" font-family="monospace" font-size="10.5">TIPO DE MOBILIARIO</text>
+  <rect x="88" y="178" width="104" height="28" rx="6" fill="#4D8EFF"/>
+  <text x="104" y="196" fill="#001C46" font-family="sans-serif" font-weight="700" font-size="11.5">Cocina RH</text>
+  <rect x="200" y="178" width="104" height="28" rx="6" fill="#171F33" stroke="#424754"/>
+  <text x="220" y="196" fill="#C2C6D6" font-family="sans-serif" font-size="11.5">Walk-In</text>
+  <rect x="312" y="178" width="108" height="28" rx="6" fill="#171F33" stroke="#424754"/>
+  <text x="334" y="196" fill="#C2C6D6" font-family="sans-serif" font-size="11.5">Oficina B2B</text>
+
+  <text x="88" y="232" fill="#8C909F" font-family="monospace" font-size="10.5">DIMENSIONES (3.60m × 2.40m · 18mm RH Soft-Close)</text>
+  <rect x="88" y="244" width="332" height="10" rx="5" fill="#222A3D"/>
+  <rect x="88" y="244" width="236" height="10" rx="5" fill="#4EDEA3"/>
+  <circle cx="324" cy="249" r="8" fill="#DAE2FD" stroke="#4EDEA3" stroke-width="2"/>
+
+  <rect x="88" y="276" width="332" height="84" rx="8" fill="#171F33" stroke="#4EDEA3" stroke-opacity="0.45"/>
+  <text x="106" y="300" fill="#8C909F" font-family="monospace" font-size="10.5">INVERSIÓN ESTIMADA (INSTALACIÓN INCLUIDA)</text>
+  <text x="106" y="336" fill="#4EDEA3" font-family="sans-serif" font-weight="700" font-size="28">S/ 6,450 — S/ 7,200</text>
+
+  <!-- Right: Conversion & Spec Summary -->
+  <rect x="462" y="106" width="270" height="156" rx="10" fill="#171F33" stroke="#424754"/>
+  <text x="480" y="130" fill="#ADC6FF" font-family="monospace" font-size="11">ESPECIFICACIÓN TÉCNICA</text>
+  <text x="480" y="160" fill="#DAE2FD" font-family="monospace" font-size="11.5">• Melamina RH 18mm</text>
+  <text x="480" y="184" fill="#DAE2FD" font-family="monospace" font-size="11.5">• Cantos PVC 3mm</text>
+  <text x="480" y="208" fill="#DAE2FD" font-family="monospace" font-size="11.5">• Correderas Soft-Close</text>
+  <text x="480" y="232" fill="#4EDEA3" font-family="monospace" font-size="11.5">• Pitch Deck 16:9 Imprimible</text>
+
+  <rect x="462" y="278" width="270" height="102" rx="10" fill="#003824" stroke="#4EDEA3" stroke-opacity="0.6"/>
+  <text x="482" y="306" fill="#4EDEA3" font-family="monospace" font-size="11">CONVERSIÓN DIRECTA</text>
+  <text x="482" y="332" fill="#DAE2FD" font-family="sans-serif" font-weight="700" font-size="15">Lead pre-calificado →</text>
+  <text x="482" y="354" fill="#4EDEA3" font-family="monospace" font-size="12">WhatsApp con medidas y SKU</text>
+</svg>

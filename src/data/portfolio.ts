@@ -82,6 +82,17 @@ export interface CertificationItem {
   accent: "secondary" | "primary" | "muted";
 }
 
+export interface ServiceItem {
+  id: string;
+  tag: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+  accent: "primary" | "secondary";
+  icon: "speed" | "code" | "bolt";
+  prefillSubject: string;
+}
+
 export const PROFILE: ProfileInfo = {
   shortName: "Claudio Espinoza",
   fullName: "Claudio Roberto Espinoza Misaico",
@@ -104,10 +115,62 @@ export const PROFILE: ProfileInfo = {
 export const NAV_LINKS = [
   { href: "#inicio", label: "Inicio" },
   { href: "#proyectos", label: "Proyectos" },
+  { href: "#servicios", label: "Servicios" },
   { href: "#stack", label: "Stack Tecnológico" },
   { href: "#experiencia", label: "Experiencia" },
   { href: "#contacto", label: "Contacto" },
 ] as const;
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: "bi-automation",
+    tag: "BUSINESS INTELLIGENCE & ETL",
+    title: "Dashboards Power BI & Automatización",
+    description:
+      "Transformo hojas de cálculo lentas y reportes manuales en modelos semánticos en Power BI (DAX / TMDL) y pipelines ETL con Python, SQL y DuckDB.",
+    deliverables: [
+      "Modelado estrella y medidas DAX optimizadas",
+      "Integración automatizada SharePoint / SQL / ERP",
+      "Reportes ejecutivos en tiempo real o PPTX en 1 clic",
+    ],
+    accent: "secondary",
+    icon: "speed",
+    prefillSubject:
+      "Consultoría en Power BI, modelado de datos y automatización ETL",
+  },
+  {
+    id: "fullstack-systems",
+    tag: "SOFTWARE FULL-STACK A MEDIDA",
+    title: "Portales Operativos & Apps Web",
+    description:
+      "Diseño y despliego aplicaciones web rápidas y seguras para control operativo, inventarios, cotizadores comerciales y APIs corporativas.",
+    deliverables: [
+      "Next.js + TypeScript + Tailwind o FastAPI / Node.js",
+      "Control de roles, bases de datos SQL/NoSQL y Docker",
+      "Despliegue listo para producción en Vercel o VPS Linux",
+    ],
+    accent: "primary",
+    icon: "code",
+    prefillSubject:
+      "Desarrollo de aplicación web Full-Stack o portal operativo a medida",
+  },
+  {
+    id: "ai-chatbots",
+    tag: "IA APLICADA & OMNICANALIDAD",
+    title: "Agentes IA, RAG & Chatbots de Ventas",
+    description:
+      "Implemento asistentes conversacionales con OpenAI/Gemini Tool Calling, búsqueda vectorial (Qdrant) y conexión transaccional a stock y CRM.",
+    deliverables: [
+      "Integración con Meta Messenger, WhatsApp o web",
+      "RAG sobre documentos técnicos/PDFs con 0% alucinaciones",
+      "Transacciones seguras contra bases de datos reales",
+    ],
+    accent: "secondary",
+    icon: "bolt",
+    prefillSubject:
+      "Implementación de Chatbot IA, RAG documental o automatización con LLMs",
+  },
+];
 
 export const HERO_METRICS: HeroMetric[] = [
   {
@@ -152,7 +215,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Plataforma de Control de Reportes y Planificación de Mantenimiento",
     description:
       "Plataforma integral para una operación industrial de gran escala en el sector Energía & Facility Management. Captura de incidencias en campo por código QR sin login, seguimiento con V°B° y sincronización directa a Power BI.",
-    image: "/images/project-erp-cloud.jpg",
+    image: "/images/project-control-reporte.svg",
     imageAlt:
       "Vista previa de la plataforma de control de reportes y planificación de mantenimiento",
     technologies: [
@@ -207,7 +270,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "CMMS Offline & Generador de Reportes Semanales",
     description:
       "Sistema offline en Python + SQLite para gestión y trazabilidad semanal de +5,900 OTs. Ingiere plantillas Excel blindadas, ejecuta rollover automático de backlog y genera presentaciones PowerPoint 16:9 y dashboards HTML en 1 clic.",
-    image: "/images/project-bi-telemetry.jpg",
+    image: "/images/project-cmms-offline.svg",
     imageAlt:
       "Vista previa del sistema CMMS Offline y generador automatizado de reportes semanales",
     technologies: [
@@ -314,7 +377,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Alfa Inteligencia Core — Monitoreo de Medios con IA",
     description:
       "Plataforma corporativa containerizada para recolección automatizada de medios, clasificación y resumen con Gemini AI, curación editorial con roles JWT, mapas interactivos y emisión automática de boletines ejecutivos PDF.",
-    image: "/images/project-finops-portal.jpg",
+    image: "/images/project-alfa-core.svg",
     imageAlt:
       "Vista previa de Alfa Inteligencia Core, plataforma de monitoreo de medios con IA",
     technologies: [
@@ -365,7 +428,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "MELARQ Studio Lima — Pitch Deck & Cotizador Web",
     description:
       "Sistema comercial dual en Next.js: Pitch Deck ejecutivo para socios y plataforma web B2C/B2B con cotizador interactivo en tiempo real para mobiliario arquitectónico en melamina a medida y cierre directo vía WhatsApp.",
-    image: "/images/project-etl-automation.jpg",
+    image: "/images/project-melarq.svg",
     imageAlt:
       "Vista previa de MELARQ Studio Lima con cotizador interactivo de mobiliario arquitectónico",
     technologies: [

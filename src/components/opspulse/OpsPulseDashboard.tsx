@@ -37,6 +37,7 @@ import {
   type EngineMode,
 } from "@/lib/opspulse/engine";
 import { Icon } from "@/components/Icons";
+import { PowerBiModelPanel } from "@/components/opspulse/PowerBiModelPanel";
 
 const INITIAL_FILTERS: OpsFilters = {
   especialidad: "Todas",
@@ -1053,6 +1054,9 @@ export function OpsPulseDashboard() {
           </div>
         )}
       </section>
+
+      {/* Panel Modelo Estrella & Medidas DAX (Power BI / TMDL) */}
+      <PowerBiModelPanel />
 
       {/* CTA Ejecutivo Final */}
       <section className="p-gutter-lg lg:p-gutter-xl rounded-lg bg-surface-container-low border border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">

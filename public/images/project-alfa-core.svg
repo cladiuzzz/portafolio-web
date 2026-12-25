@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" fill="none">
+  <rect width="800" height="440" fill="#060E20"/>
+  <g opacity="0.16" stroke="#424754" stroke-width="1">
+    <path d="M0 55H800M0 110H800M0 165H800M0 220H800M0 275H800M0 330H800M0 385H800"/>
+    <path d="M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440M560 0V440M640 0V440M720 0V440"/>
+  </g>
+  <rect x="44" y="38" width="712" height="364" rx="14" fill="#131B2E" stroke="#424754" stroke-width="1.5"/>
+  <rect x="44" y="38" width="712" height="46" rx="14" fill="#171F33"/>
+  <rect x="44" y="70" width="712" height="14" fill="#171F33"/>
+  <line x1="44" y1="84" x2="756" y2="84" stroke="#424754"/>
+  <circle cx="70" cy="61" r="5" fill="#4D8EFF"/>
+  <circle cx="88" cy="61" r="5" fill="#4EDEA3"/>
+  <text x="110" y="66" fill="#C2C6D6" font-family="monospace" font-size="13">ALFA_INTELIGENCIA_CORE — FASTAPI · GEMINI AI · WEASYPRINT</text>
+  <rect x="614" y="50" width="122" height="22" rx="11" fill="#222A3D" stroke="#ADC6FF" stroke-opacity="0.45"/>
+  <text x="626" y="65" fill="#ADC6FF" font-family="monospace" font-size="11">DOCKER COMPOSE</text>
+
+  <!-- Left: Scraping & Gemini AI curation feed -->
+  <rect x="68" y="106" width="388" height="274" rx="10" fill="#0B1326" stroke="#424754"/>
+  <text x="88" y="130" fill="#ADC6FF" font-family="monospace" font-size="11">CURACIÓN INTELIGENTE DE MEDIOS (GEMINI AI)</text>
+  <line x1="68" y1="142" x2="456" y2="142" stroke="#424754"/>
+
+  <rect x="86" y="156" width="352" height="62" rx="8" fill="#171F33" stroke="#4EDEA3" stroke-opacity="0.45"/>
+  <text x="100" y="177" fill="#4EDEA3" font-family="monospace" font-size="10.5">APROBADO · IMPACTO ALTO · REGULATORIO</text>
+  <text x="100" y="198" fill="#DAE2FD" font-family="sans-serif" font-weight="600" font-size="13">Síntesis ejecutiva generada automáticamente</text>
+  <text x="100" y="212" fill="#8C909F" font-family="monospace" font-size="10">Fuente: Trafilatura + Apify · JWT Verified</text>
+
+  <rect x="86" y="230" width="352" height="62" rx="8" fill="#171F33" stroke="#424754"/>
+  <text x="100" y="251" fill="#ADC6FF" font-family="monospace" font-size="10.5">APROBADO · MERCADO &amp; ECONOMÍA</text>
+  <text x="100" y="272" fill="#DAE2FD" font-family="sans-serif" font-weight="600" font-size="13">Clasificación temática + extracción entidades</text>
+  <text x="100" y="286" fill="#8C909F" font-family="monospace" font-size="10">Persistido en PostgreSQL 15 · Geo-tagged</text>
+
+  <rect x="86" y="304" width="352" height="60" rx="8" fill="#003824" stroke="#4EDEA3" stroke-opacity="0.5"/>
+  <text x="104" y="328" fill="#4EDEA3" font-family="monospace" font-size="11.5">GET /reporte/pdf → BOLETÍN EJECUTIVO PDF</text>
+  <text x="104" y="348" fill="#DAE2FD" font-family="monospace" font-size="10.5">Renderizado Jinja2 + WeasyPrint listo para gerencia</text>
+
+  <!-- Right: Geo Map & Container Stack -->
+  <rect x="476" y="106" width="256" height="148" rx="10" fill="#0B1326" stroke="#424754"/>
+  <text x="494" y="130" fill="#4EDEA3" font-family="monospace" font-size="11">MAPA GEOESPACIAL (LEAFLET)</text>
+  <circle cx="556" cy="186" r="24" fill="#4D8EFF" fill-opacity="0.18" stroke="#4D8EFF"/>
+  <circle cx="556" cy="186" r="5" fill="#4D8EFF"/>
+  <circle cx="640" cy="168" r="18" fill="#4EDEA3" fill-opacity="0.2" stroke="#4EDEA3"/>
+  <circle cx="640" cy="168" r="4.5" fill="#4EDEA3"/>
+  <circle cx="614" cy="218" r="14" fill="#FFB786" fill-opacity="0.2" stroke="#FFB786"/>
+  <circle cx="614" cy="218" r="4" fill="#FFB786"/>
+  <path d="M556 186L640 168L614 218Z" stroke="#424754" stroke-dasharray="3 3"/>
+
+  <rect x="476" y="270" width="256" height="110" rx="10" fill="#171F33" stroke="#424754"/>
+  <text x="494" y="294" fill="#ADC6FF" font-family="monospace" font-size="11">STACK CONTENEDORES</text>
+  <text x="494" y="320" fill="#DAE2FD" font-family="monospace" font-size="11.5">• FastAPI + Uvicorn (8100)</text>
+  <text x="494" y="342" fill="#DAE2FD" font-family="monospace" font-size="11.5">• PostgreSQL 15 (5440)</text>
+  <text x="494" y="364" fill="#4EDEA3" font-family="monospace" font-size="11.5">• React 19 + Vite + Recharts</text>
+</svg>

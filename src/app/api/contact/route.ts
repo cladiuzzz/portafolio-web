@@ -6,6 +6,7 @@ interface ContactPayload {
   email?: unknown;
   subject?: unknown;
   message?: unknown;
+  website?: unknown; // Honeypot anti-spam
 }
 
 interface ValidationErrors {
@@ -17,6 +18,31 @@ interface ValidationErrors {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DEFAULT_TO_EMAIL = "claudio.snaida18@gmail.com";
+
+// Rate limit ligero en memoria por IP (5 envíos / 10 minutos)
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const ipHits = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (ipHits.get(ip) ?? []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS,
+  );
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    ipHits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  ipHits.set(ip, recent);
+  return false;
+}
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0]?.trim() || "unknown";
+  return request.headers.get("x-real-ip") || "unknown";
+}
 
 function sanitizeText(value: unknown): string {
   if (typeof value !== "string") return "";
@@ -129,6 +155,18 @@ async function sendViaSmtp(data: {
 
 export async function POST(request: Request) {
   try {
+    const clientIp = getClientIp(request);
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Has enviado demasiados mensajes en poco tiempo. Espera unos minutos e intenta nuevamente.",
+        },
+        { status: 429 },
+      );
+    }
+
     let body: ContactPayload;
 
     try {
@@ -140,6 +178,19 @@ export async function POST(request: Request) {
           message: "El cuerpo de la solicitud no es un JSON válido.",
         },
         { status: 400 },
+      );
+    }
+
+    // Si un bot llena el campo honeypot, respondemos 200 silenciosamente sin enviar correo
+    const honeypot = sanitizeText(body.website);
+    if (honeypot.length > 0) {
+      return NextResponse.json(
+        {
+          ok: true,
+          message:
+            "Mensaje recibido correctamente. Claudio responderá en menos de 24 horas hábiles.",
+        },
+        { status: 200 },
       );
     }
 

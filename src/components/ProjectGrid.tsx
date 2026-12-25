@@ -3,33 +3,36 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  PROJECT_TABS,
-  PROJECTS,
-  type ProjectCategory,
-  type ProjectItem,
-} from "@/data/portfolio";
+import { useLanguage } from "@/context/LanguageContext";
+import { getPortfolioContent } from "@/data/translations";
+import type { ProjectCategory, ProjectItem } from "@/data/portfolio";
 import { Icon } from "@/components/Icons";
 
 export function ProjectGrid() {
+  const { locale } = useLanguage();
+  const { projectTabs, projects, ui } = getPortfolioContent(locale);
+
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null,
   );
 
+  const selectedProject: ProjectItem | null =
+    projects.find((p) => p.id === selectedProjectId) ?? null;
+
   const filteredProjects =
     activeCategory === "all"
-      ? PROJECTS
-      : PROJECTS.filter((project) =>
+      ? projects
+      : projects.filter((project) =>
           project.categories.includes(activeCategory),
         );
 
   useEffect(() => {
-    if (!selectedProject) return;
+    if (!selectedProjectId) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setSelectedProject(null);
+        setSelectedProjectId(null);
       }
     };
 
@@ -41,7 +44,18 @@ export function ProjectGrid() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selectedProject]);
+  }, [selectedProjectId]);
+
+  const handleConsultSimilar = (projectTitle: string) => {
+    const prefix =
+      locale === "en" ? "Similar solution to: " : "Consulta sobre solución similar a: ";
+    window.dispatchEvent(
+      new CustomEvent("prefill-contact-subject", {
+        detail: `${prefix}${projectTitle}`,
+      }),
+    );
+    setSelectedProjectId(null);
+  };
 
   return (
     <section
@@ -53,22 +67,19 @@ export function ProjectGrid() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm max-w-2xl">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
-              Proyectos Destacados
+              {ui.projects.heading}
             </h2>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Casos reales de software full-stack, ingeniería de datos y
-              automatización construidos para operaciones industriales y
-              empresas. Haz clic en cualquier proyecto para explorar el reto
-              técnico, la arquitectura y los resultados.
+              {ui.projects.subheading}
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Filtrar proyectos por categoría"
+            aria-label={ui.projects.heading}
             className="inline-flex flex-wrap items-center gap-gutter-xs p-1.5 rounded-md bg-surface-container-low border border-outline-variant"
           >
-            {PROJECT_TABS.map((tab) => {
+            {projectTabs.map((tab) => {
               const isSelected = activeCategory === tab.id;
               return (
                 <button
@@ -102,16 +113,16 @@ export function ProjectGrid() {
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              onClick={() => setSelectedProject(project)}
+              onClick={() => setSelectedProjectId(project.id)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setSelectedProject(project);
+                  setSelectedProjectId(project.id);
                 }
               }}
-              aria-label={`Ver caso de estudio: ${project.title}`}
+              aria-label={`${ui.projects.viewCase}: ${project.title}`}
               className="group cursor-pointer flex flex-col justify-between h-full rounded-md bg-surface-container border border-outline-variant overflow-hidden hover:border-primary/70 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <div>
@@ -171,11 +182,11 @@ export function ProjectGrid() {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setSelectedProject(project);
+                      setSelectedProjectId(project.id);
                     }}
                     className="inline-flex items-center gap-gutter-xs font-body text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                   >
-                    <span>Ver Caso</span>
+                    <span>{ui.projects.viewCase}</span>
                     <Icon name="north_east" className="w-4 h-4" />
                   </button>
 
@@ -187,7 +198,7 @@ export function ProjectGrid() {
                       onClick={(e) => e.stopPropagation()}
                       className="inline-flex items-center gap-gutter-xs font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
                     >
-                      <span>Código</span>
+                      <span>{ui.projects.code}</span>
                     </a>
                   )}
                 </div>
@@ -196,7 +207,7 @@ export function ProjectGrid() {
           ))}
         </div>
 
-        {/* Banner estructurado para el próximo Lead Magnet interactivo */}
+        {/* Banner interactivo OpsPulse BI */}
         <div className="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs max-w-2xl">
             <div className="flex flex-wrap items-center gap-gutter-sm">
@@ -205,19 +216,17 @@ export function ProjectGrid() {
                   className="w-1.5 h-1.5 rounded-full bg-secondary"
                   aria-hidden="true"
                 />
-                DEMO INTERACTIVA EN VIVO · DUCKDB-WASM
+                {ui.projects.demoBannerTag}
               </span>
               <span className="font-label text-label-md text-primary">
                 Next.js + DuckDB-WASM
               </span>
             </div>
             <h3 className="font-headline text-title-lg text-on-surface">
-              OpsPulse BI — Analizador Interactivo de OTs &amp; Cumplimiento SLA
+              {ui.projects.demoBannerTitle}
             </h3>
             <p className="font-body text-body-md text-on-surface-variant text-pretty">
-              Laboratorio analítico en vivo para explorar backlog, Pareto de
-              causas raíz y KPIs operativos directamente en el navegador sin
-              backend.
+              {ui.projects.demoBannerDesc}
             </p>
           </div>
 
@@ -225,7 +234,9 @@ export function ProjectGrid() {
             href="/demos/opspulse"
             className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-container-high text-primary border border-outline-variant hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
           >
-            <span className="font-body text-label-lg">Abrir Demo en Vivo</span>
+            <span className="font-body text-label-lg">
+              {ui.projects.demoBannerCta}
+            </span>
             <Icon name="north_east" className="w-4 h-4" />
           </Link>
         </div>
@@ -237,7 +248,7 @@ export function ProjectGrid() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-title"
-          onClick={() => setSelectedProject(null)}
+          onClick={() => setSelectedProjectId(null)}
           className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-sm flex items-center justify-center p-gutter-md md:p-gutter-lg overflow-y-auto"
         >
           <div
@@ -269,8 +280,8 @@ export function ProjectGrid() {
 
               <button
                 type="button"
-                onClick={() => setSelectedProject(null)}
-                aria-label="Cerrar caso de estudio"
+                onClick={() => setSelectedProjectId(null)}
+                aria-label={ui.projects.modalClose}
                 className="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
               >
                 <Icon name="close" className="w-4 h-4" />
@@ -279,20 +290,18 @@ export function ProjectGrid() {
 
             {/* Contenido del Caso de Estudio */}
             <div className="p-gutter-lg flex flex-col gap-gutter-lg">
-              {/* Reto Técnico */}
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-label text-label-md text-primary uppercase">
-                  01 · Reto Técnico y de Negocio
+                  {ui.projects.modalChallenge}
                 </span>
                 <p className="font-body text-body-md text-on-surface-variant text-pretty">
                   {selectedProject.caseStudy.challenge}
                 </p>
               </div>
 
-              {/* Arquitectura */}
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-label text-label-md text-primary uppercase">
-                  02 · Arquitectura e Implementación
+                  {ui.projects.modalArchitecture}
                 </span>
                 <ul className="flex flex-col gap-gutter-sm">
                   {selectedProject.caseStudy.architecture.map((point, idx) => (
@@ -323,10 +332,9 @@ export function ProjectGrid() {
                 </div>
               </div>
 
-              {/* Resultados */}
               <div className="flex flex-col gap-gutter-sm">
                 <span className="font-label text-label-md text-secondary uppercase">
-                  03 · Resultados Cuantificables
+                  {ui.projects.modalResults}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                   {selectedProject.caseStudy.results.map((item) => (
@@ -363,17 +371,17 @@ export function ProjectGrid() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high hover:border-outline font-body text-label-lg transition-colors duration-state-change ease-state-change"
                   >
-                    <span>Ver Repositorio</span>
+                    <span>{ui.projects.modalRepo}</span>
                     <Icon name="north_east" className="w-4 h-4" />
                   </a>
                 )}
 
                 <a
                   href="#contacto"
-                  onClick={() => setSelectedProject(null)}
+                  onClick={() => handleConsultSimilar(selectedProject.title)}
                   className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary-container text-on-primary-container font-body text-label-lg font-semibold hover:bg-primary transition-colors duration-state-change ease-state-change"
                 >
-                  <span>Consultar solución similar</span>
+                  <span>{ui.projects.modalConsult}</span>
                 </a>
               </div>
             </div>

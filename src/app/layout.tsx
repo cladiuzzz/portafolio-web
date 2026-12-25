@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { PROFILE } from "@/data/portfolio";
+import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -96,7 +97,7 @@ export default function RootLayout({
       className={`dark scroll-smooth ${spaceGrotesk.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body className="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
