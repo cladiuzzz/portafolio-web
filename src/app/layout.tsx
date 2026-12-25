@@ -27,9 +27,9 @@ const geistMono = Geist_Mono({
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://portafolio-web-xi.vercel.app");
 
 const defaultTitle = `${PROFILE.shortName} — Ingeniero de Sistemas, Full-Stack & Especialista en Datos / BI`;
 const defaultDescription =
